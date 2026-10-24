@@ -5,28 +5,31 @@
     <%- include('../partials/nav') %>
 
       <!-- Hero / Title Section -->
-      <div class="relative py-12 md:py-16 bg-gradient-to-b from-neutral-900/50 to-neutral">
+      <div class="relative py-14 md:py-20 bg-gradient-to-b from-[#080B11] via-[#0E1420] to-[#080B11] border-b border-[#D4AF37]/15">
         <div class="absolute inset-0 overflow-hidden pointer-events-none">
-          <div class="absolute top-[-50%] left-[-20%] w-[80%] h-[80%] rounded-full bg-primary/10 blur-[120px]"></div>
-          <div class="absolute bottom-[-50%] right-[-20%] w-[80%] h-[80%] rounded-full bg-secondary/10 blur-[120px]">
-          </div>
+          <div class="absolute top-[-50%] left-[-10%] w-[70%] h-[80%] rounded-full bg-[#D4AF37]/8 blur-[140px]"></div>
+          <div class="absolute bottom-[-50%] right-[-10%] w-[70%] h-[80%] rounded-full bg-[#DFB76C]/8 blur-[140px]"></div>
         </div>
 
-        <div class="container mx-auto px-4 relative z-10 text-center">
+        <div class="container mx-auto px-4 relative z-10 text-center max-w-4xl">
           <% const area = home.address && home.address.locality ? String(home.address.locality).trim() : ''; %>
           <% const city = home.address && home.address.city ? String(home.address.city).trim() : ''; %>
           <% const state = home.address && home.address.state ? String(home.address.state).trim() : ''; %>
           <% const detailedLocation = [area, city, state].filter(Boolean).join(', ') || home.location; %>
-          <h1 class="text-4xl md:text-6xl font-sans font-bold text-white mb-4 animate-fade-in tracking-tight">
+          <span class="text-gold-gradient font-serif tracking-[0.24em] text-xs uppercase font-bold block mb-2">Exclusive Sanctuary</span>
+          <h1 class="text-3xl sm:text-5xl md:text-6xl font-serif font-bold text-white mb-4 animate-fade-in tracking-wide">
             <%= home.houseName %>
           </h1>
-          <div class="flex items-center justify-center gap-6 text-gray-400 animate-slide-up"
+          <div class="flex items-center justify-center gap-6 text-gray-300 text-sm animate-slide-up flex-wrap"
             style="animation-delay: 200ms;">
-            <span class="flex items-center"><i class="fas fa-map-marker-alt text-primary mr-2"></i>
+            <span class="flex items-center bg-[#121926] px-3.5 py-1.5 rounded-full border border-[#D4AF37]/20">
+              <i class="fas fa-map-marker-alt text-[#DFB76C] mr-2"></i>
               <%= detailedLocation %>
             </span>
-            <span class="flex items-center"><i class="fas fa-star text-yellow-500 mr-2"></i>
-              <%= (home.rating || 0).toFixed(1) %> (<%= home.ratingCount || 0 %>)
+            <span class="flex items-center bg-[#121926] px-3.5 py-1.5 rounded-full border border-[#D4AF37]/20 text-[#DFB76C]">
+              <i class="fas fa-star text-[#DFB76C] mr-2"></i>
+              <span class="text-white font-bold"><%= (home.rating || 0).toFixed(1) %></span>
+              <span class="text-gray-400 ml-1">(<%= home.ratingCount || 0 %> reviews)</span>
             </span>
           </div>
         </div>
@@ -90,8 +93,8 @@
                 <% if (photos.length > 3) { %>
                   <div class="mt-4">
                     <a href="/homes/<%= home._id %>/photos"
-                      class="btn btn-primary w-full flex items-center justify-center gap-2">
-                      See all photos
+                      class="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-[#121926] hover:bg-gradient-to-r hover:from-[#DFB76C] hover:to-[#C59B3F] hover:text-[#080B11] text-[#DFB76C] border border-[#D4AF37]/35 font-bold text-sm transition-all shadow-md">
+                      <span>Explore All <%= photos.length %> Photos</span>
                       <i class="fas fa-images text-sm"></i>
                     </a>
                   </div>
@@ -102,16 +105,16 @@
           <!-- Info Sidebar (Right - 1 Col) -->
           <div class="lg:col-span-1">
             <div
-              class="bg-neutral-900/50 backdrop-blur-xl border border-white/5 rounded-3xl p-8 sticky top-24 shadow-2xl">
-              <div class="flex justify-between items-start mb-6 border-b border-white/5 pb-6">
+              class="bg-[#0E1420] backdrop-blur-2xl border border-[#D4AF37]/25 rounded-3xl p-8 sticky top-24 shadow-2xl">
+              <div class="flex justify-between items-start mb-6 border-b border-[#D4AF37]/15 pb-6">
                 <div>
-                  <p class="text-gray-400 text-sm uppercase tracking-wider mb-1">Price per month</p>
-                  <h3 class="text-3xl font-bold text-white">Rs <%= home.price %>
-                  </h3>
+                  <span class="text-[10px] uppercase tracking-widest text-[#DFB76C] font-semibold block mb-1">Monthly Sanctuary Rate</span>
+                  <div class="text-3xl font-serif font-bold text-gold-gradient">Rs <%= home.price %>
+                  </div>
                 </div>
-                <div class="flex items-center bg-yellow-500/10 px-3 py-1 rounded-lg border border-yellow-500/20">
-                  <i class="fas fa-star text-yellow-500 mr-1.5"></i>
-                  <span class="text-yellow-200 font-bold">
+                <div class="flex items-center bg-[#121926] px-3 py-1.5 rounded-xl border border-[#D4AF37]/30">
+                  <i class="fas fa-star text-[#DFB76C] mr-1.5 text-xs"></i>
+                  <span class="text-white font-bold text-sm">
                     <%= (home.rating || 0).toFixed(1) %>
                   </span>
                 </div>
@@ -195,10 +198,10 @@
                       <div id="availability-message" class="text-sm rounded-lg p-3 hidden"></div>
                       <div id="amount-message" class="text-sm text-gray-300"></div>
                       <button type="submit" id="book-now-btn"
-                        class="w-full bg-gradient-to-r from-primary to-secondary hover:from-primary/90 hover:to-secondary/90 text-white py-4 rounded-xl font-bold shadow-lg shadow-primary/25 transition-all hover:scale-[1.02] active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed"
+                        class="w-full bg-gradient-to-r from-[#DFB76C] via-[#F6E5A8] to-[#C59B3F] hover:brightness-110 text-[#080B11] py-4 rounded-xl font-bold shadow-lg shadow-[#D4AF37]/25 transition-all hover:scale-[1.02] active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed"
                         disabled>
                         Book Now & Pay
-                        <i class="fas fa-arrow-right"></i>
+                        <i class="fas fa-arrow-right ml-1"></i>
                       </button>
                     </form>
                   <% } else { %>
@@ -213,24 +216,24 @@
           </div>
         </div>
 
-        <div id="unavailable-similar" class="hidden bg-neutral-900/30 backdrop-blur-md rounded-3xl p-8 border border-white/5 mb-16">
-          <h3 class="text-2xl font-bold text-white mb-4">Similar properties you can book</h3>
+        <div id="unavailable-similar" class="hidden bg-[#0E1420] backdrop-blur-md rounded-3xl p-8 border border-[#D4AF37]/20 mb-16 shadow-2xl">
+          <h3 class="text-2xl font-serif font-bold text-white mb-4">Similar sanctuaries you can book</h3>
           <div id="similar-home-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
         </div>
 
         <% if (similarHomes && similarHomes.length > 0) { %>
-          <div class="bg-neutral-900/30 backdrop-blur-md rounded-3xl p-8 border border-white/5 mb-16">
-            <h3 class="text-2xl font-bold text-white mb-4">You may also like</h3>
+          <div class="bg-[#0E1420] backdrop-blur-md rounded-3xl p-8 border border-[#D4AF37]/20 mb-16 shadow-2xl">
+            <h3 class="text-2xl font-serif font-bold text-white mb-4">You may also appreciate</h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               <% similarHomes.forEach((item) => { 
                 const altPhoto = (item.photos && item.photos[0]) ? item.photos[0] : (item.photo || '/uploads/default.jpg');
               %>
-                <a href="/homes/<%= item._id %>" class="block rounded-2xl overflow-hidden border border-white/10 hover:border-primary/40 transition-all bg-neutral-800/60">
-                  <img src="<%= altPhoto %>" class="h-36 w-full object-cover" alt="<%= item.houseName %>">
+                <a href="/homes/<%= item._id %>" class="block rounded-2xl overflow-hidden border border-[#D4AF37]/20 hover:border-[#D4AF37]/60 transition-all bg-[#080B11] hover:-translate-y-1 group">
+                  <img src="<%= altPhoto %>" class="h-36 w-full object-cover group-hover:scale-105 transition-transform duration-500" alt="<%= item.houseName %>">
                   <div class="p-4">
-                    <h4 class="font-semibold text-white truncate"><%= item.houseName %></h4>
+                    <h4 class="font-serif font-bold text-white truncate group-hover:text-[#DFB76C] transition-colors"><%= item.houseName %></h4>
                     <p class="text-sm text-gray-400 truncate"><%= item.location %></p>
-                    <p class="text-primary font-semibold mt-2">Rs <%= item.price %> / month</p>
+                    <p class="text-[#DFB76C] font-serif font-bold mt-2">Rs <%= item.price %> / month</p>
                   </div>
                 </a>
               <% }) %>
@@ -241,9 +244,10 @@
         <!-- Description & Features -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-16">
           <div class="lg:col-span-2 space-y-8">
-            <div class="bg-neutral-900/30 backdrop-blur-md rounded-3xl p-8 border border-white/5">
-              <h2 class="text-2xl font-bold text-white mb-4">About this place</h2>
-              <p class="text-gray-400 leading-relaxed text-lg">
+            <div class="bg-[#0E1420] backdrop-blur-md rounded-3xl p-8 border border-[#D4AF37]/20 shadow-xl">
+              <span class="text-gold-gradient font-serif tracking-[0.2em] text-[10px] uppercase font-bold block mb-1">Residence Profile</span>
+              <h2 class="text-2xl font-serif font-bold text-white mb-4">About This Sanctuary</h2>
+              <p class="text-gray-300 leading-relaxed text-base">
                 <%= home.description && home.description.trim() !=='' ? home.description : 'No description provided.' %>
               </p>
 
@@ -261,8 +265,9 @@
             </div>
 
             <!-- Property Details -->
-            <div class="bg-neutral-900/30 backdrop-blur-md rounded-3xl p-8 border border-white/5">
-              <h2 class="text-2xl font-bold text-white mb-6">Property Details</h2>
+            <div class="bg-[#0E1420] backdrop-blur-md rounded-3xl p-8 border border-[#D4AF37]/20 shadow-xl">
+              <span class="text-gold-gradient font-serif tracking-[0.2em] text-[10px] uppercase font-bold block mb-1">Specifications</span>
+              <h2 class="text-2xl font-serif font-bold text-white mb-6">Property Overview</h2>
               <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <% if (home.phoneNumber) { %>
                   <div class="flex items-center gap-4 text-gray-300">
@@ -403,9 +408,12 @@
             </div>
 
             <!-- Rating Section -->
-            <div class="bg-neutral-900/30 backdrop-blur-md rounded-3xl p-8 border border-white/5" id="rating">
+            <div class="bg-[#0E1420] backdrop-blur-md rounded-3xl p-8 border border-[#D4AF37]/20 shadow-xl" id="rating">
               <div class="flex items-center justify-between mb-6">
-                <h2 class="text-2xl font-bold text-white">Rate this home</h2>
+                <div>
+                  <span class="text-gold-gradient font-serif tracking-[0.2em] text-[10px] uppercase font-bold block mb-1">Guest Sentiment</span>
+                  <h2 class="text-2xl font-serif font-bold text-white">Rate This Sanctuary</h2>
+                </div>
               </div>
 
               <div
@@ -442,7 +450,7 @@
                         <% } %>
                       </div>
                       <button type="submit" id="rating-submit"
-                        class="mt-2 inline-flex items-center justify-center bg-primary text-white px-6 py-3 rounded-xl font-semibold transition-all hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
+                        class="mt-2 inline-flex items-center justify-center bg-gradient-to-r from-[#DFB76C] via-[#F6E5A8] to-[#C59B3F] hover:brightness-110 text-[#080B11] px-6 py-3 rounded-xl font-bold shadow-md shadow-[#D4AF37]/20 transition-all disabled:cursor-not-allowed disabled:opacity-50"
                         <%= userRating && userRating.value ? '' : 'disabled' %>>Submit Rating</button>
                     </form>
                     <% } else if (isLoggedIn && user) { %>
@@ -459,21 +467,24 @@
         </div>
 
         <!-- Reviews Section -->
-        <div id="reviews" class="bg-neutral-900/30 backdrop-blur-md rounded-3xl p-8 border border-white/5">
+        <div id="reviews" class="bg-[#0E1420] backdrop-blur-md rounded-3xl p-8 border border-[#D4AF37]/20 shadow-xl">
           <div class="flex items-center justify-between mb-8">
-            <h2 class="text-2xl font-bold text-white">Guest Reviews</h2>
+            <div>
+              <span class="text-gold-gradient font-serif tracking-[0.2em] text-[10px] uppercase font-bold block mb-1">Guestbook</span>
+              <h2 class="text-2xl font-serif font-bold text-white">Guest Reflections & Reviews</h2>
+            </div>
           </div>
 
           <% if (home.feedbackSummary) { %>
-            <div class="bg-gradient-to-r from-primary/10 to-secondary/10 border border-white/5 rounded-2xl p-6 mb-8">
+            <div class="bg-gradient-to-r from-[#DFB76C]/10 via-[#F6E5A8]/5 to-transparent border border-[#D4AF37]/30 rounded-2xl p-6 mb-8">
               <div class="flex gap-4">
                 <div
-                  class="flex-shrink-0 w-10 h-10 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
-                  <i class="fas fa-magic text-white"></i>
+                  class="flex-shrink-0 w-10 h-10 rounded-full bg-gradient-to-br from-[#DFB76C] to-[#C59B3F] text-[#080B11] flex items-center justify-center font-bold">
+                  <i class="fas fa-sparkles text-sm"></i>
                 </div>
                 <div>
-                  <h4 class="text-lg font-bold text-white mb-2">AI Summary</h4>
-                  <p class="text-gray-300 leading-relaxed">
+                  <h4 class="text-sm font-serif font-bold text-gold-gradient mb-1 uppercase tracking-wider">AI Concierge Summary</h4>
+                  <p class="text-gray-300 leading-relaxed text-sm">
                     <%= home.feedbackSummary %>
                   </p>
                 </div>
@@ -485,16 +496,16 @@
                 <!-- Add Review Form -->
                 <div class="md:col-span-2 lg:col-span-1">
                   <% if (isLoggedIn && user && user.userType==='guest' ) { %>
-                    <div class="bg-neutral p-6 rounded-2xl border border-white/5 h-full">
-                      <h4 class="text-lg font-bold text-white mb-4">Write a Review</h4>
+                    <div class="bg-[#080B11] p-6 rounded-2xl border border-[#D4AF37]/20 h-full">
+                      <h4 class="text-lg font-serif font-bold text-white mb-4">Share Your Experience</h4>
                       <form action="/homes/<%= home._id %>/comments" method="POST" class="space-y-4">
                         <textarea name="text" rows="4" maxlength="500"
                           placeholder="How was your stay? Share your thoughts..."
-                          class="w-full bg-neutral-900/50 border border-gray-700 rounded-xl p-4 text-white placeholder-gray-500 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors resize-none"
+                          class="w-full bg-[#0E1420] border border-[#D4AF37]/20 rounded-xl p-4 text-white placeholder-gray-500 focus:outline-none focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37]/40 transition-colors resize-none text-sm"
                           required></textarea>
                         <button type="submit"
-                          class="bg-white/10 hover:bg-white/20 text-white px-6 py-2.5 rounded-xl font-semibold transition-all border border-white/5 w-full sm:w-auto">
-                          Post Review
+                          class="bg-gradient-to-r from-[#DFB76C] via-[#F6E5A8] to-[#C59B3F] hover:brightness-110 text-[#080B11] px-6 py-2.5 rounded-xl font-bold shadow-md shadow-[#D4AF37]/20 transition-all w-full sm:w-auto text-sm">
+                          Publish Reflection
                         </button>
                       </form>
                     </div>
@@ -786,6 +797,7 @@
             }
           });
         </script>
+        <%- include('../partials/footer') %>
   </body>
 
   </html>

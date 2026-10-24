@@ -6,34 +6,36 @@
 
       <main class="container mx-auto px-4 py-10 max-w-7xl animate-fade-in">
         <div
-          class="flex items-center justify-between mb-8 sticky top-20 z-40 bg-neutral/80 backdrop-blur-md py-4 border-b border-white/5">
-          <h2 class="text-2xl md:text-3xl font-sans font-bold text-white truncate pr-4 tracking-tight">
-            <%= home.houseName %> <span class="text-gray-500 font-sans text-xl font-normal hidden sm:inline">| Photo
-                Gallery</span>
-          </h2>
+          class="flex items-center justify-between mb-8 sticky top-20 z-40 bg-[#080B11]/90 backdrop-blur-xl py-4 border-b border-[#D4AF37]/20">
+          <div>
+            <span class="text-gold-gradient font-serif tracking-[0.2em] text-[10px] uppercase font-bold block">Photo Gallery</span>
+            <h1 class="text-2xl md:text-3xl font-serif font-bold text-white truncate pr-4 tracking-wide">
+              <%= home.houseName %>
+            </h1>
+          </div>
           <a href="/homes/<%= home._id %>"
-            class="flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white px-4 py-2 rounded-xl transition-all border border-white/5 font-medium whitespace-nowrap">
-            <i class="fas fa-arrow-left"></i> Back
+            class="flex items-center gap-2 bg-[#121926] hover:bg-[#D4AF37] hover:text-[#080B11] text-[#DFB76C] px-4 py-2 rounded-xl transition-all border border-[#D4AF37]/30 text-xs font-semibold whitespace-nowrap shadow-md">
+            <i class="fas fa-arrow-left"></i> Back to Residence
           </a>
         </div>
 
         <% if (!photos || photos.length===0) { %>
-          <div class="text-center py-20">
-            <i class="far fa-images text-6xl text-gray-700 mb-4"></i>
-            <p class="text-gray-400 text-xl">No photos available for this home.</p>
+          <div class="text-center py-20 bg-[#0E1420] border border-[#D4AF37]/20 rounded-3xl max-w-lg mx-auto p-8 shadow-xl">
+            <i class="far fa-images text-5xl text-[#DFB76C]/40 mb-4"></i>
+            <h3 class="text-xl font-serif text-white mb-2">No imagery available</h3>
+            <p class="text-gray-400 text-sm">Photos for this sanctuary will be available soon.</p>
           </div>
           <% } else { %>
             <div class="columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-4 space-y-4">
               <% photos.forEach((photo, idx)=> { %>
                 <div
-                  class="break-inside-avoid relative group rounded-2xl overflow-hidden border border-white/5 bg-neutral-900 shadow-lg hover:shadow-2xl transition-all animate-slide-up"
-                  style="animation-delay: <%= idx * 50 %>ms;">
+                  class="break-inside-avoid relative group rounded-2xl overflow-hidden border border-[#D4AF37]/20 hover:border-[#D4AF37]/60 bg-[#0E1420] shadow-lg hover:shadow-[0_10px_25px_rgba(212,175,55,0.2)] transition-all animate-slide-up">
                   <a href="<%= photo %>" target="_blank" rel="noopener noreferrer" class="block cursor-zoom-in">
                     <img src="<%= photo %>" alt="<%= home.houseName %> - Photo <%= idx + 1 %>"
                       class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-500"
                       loading="lazy" onerror="this.parentElement.parentElement.style.display='none';" />
                     <div
-                      class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors pointer-events-none">
+                      class="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors pointer-events-none">
                     </div>
                   </a>
                 </div>
@@ -42,6 +44,7 @@
             <% } %>
 
       </main>
+      <%- include('../partials/footer') %>
   </body>
 
   </html>

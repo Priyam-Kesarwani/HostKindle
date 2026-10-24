@@ -5,46 +5,54 @@
   <body class="bg-base-100 text-base-content min-h-screen">
     <%- include('../partials/nav') %>
 
-      <main class="container mx-auto px-4 py-10 max-w-6xl">
-        <h2 class="text-3xl md:text-4xl lg:text-5xl text-center mt-1 mb-8 tracking-wide font-bold text-base-content">
-          Find Your Perfect Stay Near You
-        </h2>
-
-        <div class="flex items-center justify-end mb-4 gap-3 flex-wrap">
-          <form action="/homes" method="GET" class="flex items-center gap-2">
-            <input type="date" id="startDateFilter" name="startDate" value="<%= filterDates && filterDates.startDate ? filterDates.startDate : '' %>" class="input input-sm input-bordered" />
-            <input type="date" id="endDateFilter" name="endDate" value="<%= filterDates && filterDates.endDate ? filterDates.endDate : '' %>" class="input input-sm input-bordered" />
-            <input type="hidden" name="latitude" id="latitude" value="<%= geoFilter && geoFilter.latitude ? geoFilter.latitude : '' %>" />
-            <input type="hidden" name="longitude" id="longitude" value="<%= geoFilter && geoFilter.longitude ? geoFilter.longitude : '' %>" />
-            <label class="text-xs text-gray-500">Radius</label>
-            <input type="range" name="radiusKm" id="radiusKm" min="1" max="15" value="<%= geoFilter && geoFilter.radiusKm ? geoFilter.radiusKm : '5' %>" />
-            <span id="radiusValue" class="text-xs"><%= geoFilter && geoFilter.radiusKm ? geoFilter.radiusKm : '5' %> km</span>
-            <button class="btn btn-sm btn-primary">Apply</button>
-            <a href="/homes" class="btn btn-sm btn-ghost">Back</a>
-          </form>
-          <label for="sort-select" class="text-sm text-gray-300 mr-2">Sort by:</label>
-          <select id="sort-select" class="bg-gray-700 text-white rounded-md px-3 py-1 text-sm">
-            <option value="price|asc">Price: Low → High</option>
-            <option value="price|desc">Price: High → Low</option>
-            <option value="rating|desc">Customer rating</option>
-            <option value="distance|asc">Nearest distance</option>
-          </select>
+      <main class="container mx-auto px-4 py-12 max-w-7xl flex-grow">
+        <div class="text-center mb-10">
+          <span class="text-gold-gradient font-serif tracking-[0.24em] text-xs uppercase font-bold block mb-2">Curated Residences</span>
+          <h1 class="text-3xl md:text-4xl lg:text-5xl tracking-wide font-serif font-bold text-white">
+            Find Your Perfect Sanctuary
+          </h1>
+          <div class="h-0.5 w-20 bg-gradient-to-r from-transparent via-[#DFB76C] to-transparent mx-auto rounded-full mt-4"></div>
         </div>
 
-        <div class="mb-5 bg-base-200 border border-base-300 rounded-xl p-3">
-          <div class="flex items-center justify-between mb-2">
-            <p class="text-sm">Point on map to search within 1-15 km</p>
+        <div class="flex items-center justify-between mb-6 gap-4 flex-wrap bg-[#0E1420] border border-[#D4AF37]/25 rounded-2xl p-4 shadow-xl">
+          <form action="/homes" method="GET" class="flex items-center gap-3 flex-wrap">
+            <input type="date" id="startDateFilter" name="startDate" value="<%= filterDates && filterDates.startDate ? filterDates.startDate : '' %>" class="px-3 py-1.5 bg-[#080B11] border border-[#D4AF37]/20 rounded-xl text-white text-xs focus:outline-none focus:border-[#D4AF37]" />
+            <input type="date" id="endDateFilter" name="endDate" value="<%= filterDates && filterDates.endDate ? filterDates.endDate : '' %>" class="px-3 py-1.5 bg-[#080B11] border border-[#D4AF37]/20 rounded-xl text-white text-xs focus:outline-none focus:border-[#D4AF37]" />
+            <input type="hidden" name="latitude" id="latitude" value="<%= geoFilter && geoFilter.latitude ? geoFilter.latitude : '' %>" />
+            <input type="hidden" name="longitude" id="longitude" value="<%= geoFilter && geoFilter.longitude ? geoFilter.longitude : '' %>" />
+            <label class="text-xs text-gray-400 font-semibold uppercase tracking-wider">Radius</label>
+            <input type="range" name="radiusKm" id="radiusKm" min="1" max="15" value="<%= geoFilter && geoFilter.radiusKm ? geoFilter.radiusKm : '5' %>" class="accent-[#D4AF37]" />
+            <span id="radiusValue" class="text-xs font-bold text-[#DFB76C] bg-[#D4AF37]/15 px-2 py-0.5 rounded-md"><%= geoFilter && geoFilter.radiusKm ? geoFilter.radiusKm : '5' %> km</span>
+            <button class="px-4 py-1.5 bg-gradient-to-r from-[#DFB76C] to-[#C59B3F] text-[#080B11] font-bold text-xs rounded-xl shadow-md hover:brightness-110 transition-all">Apply</button>
+            <a href="/homes" class="px-3 py-1.5 text-xs text-gray-400 hover:text-white transition-colors">Reset</a>
+          </form>
+          <div class="flex items-center gap-2">
+            <label for="sort-select" class="text-xs text-gray-400 uppercase tracking-wider font-semibold">Sort:</label>
+            <select id="sort-select" class="bg-[#080B11] border border-[#D4AF37]/25 text-white rounded-xl px-3 py-1.5 text-xs focus:outline-none focus:border-[#D4AF37]">
+              <option value="price|asc">Price: Low → High</option>
+              <option value="price|desc">Price: High → Low</option>
+              <option value="rating|desc">Top Rated</option>
+              <option value="distance|asc">Nearest Distance</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="mb-8 bg-[#0E1420] border border-[#D4AF37]/20 rounded-2xl p-4 shadow-xl">
+          <div class="flex items-center justify-between mb-3 flex-wrap gap-2">
+            <p class="text-xs text-gray-400">
+              <i class="fas fa-map-marked-alt text-[#DFB76C] mr-2"></i>Select map location to explore luxury stays within 1-15 km
+            </p>
             <div class="flex items-center gap-2">
-              <button id="clear-distance-filter" type="button" class="btn btn-xs btn-ghost">Remove distance</button>
-              <button id="use-my-location" type="button" class="btn btn-xs btn-outline">Use my location</button>
+              <button id="clear-distance-filter" type="button" class="px-3 py-1 text-xs text-red-400 hover:bg-white/5 rounded-lg border border-red-500/20 transition-colors">Remove distance</button>
+              <button id="use-my-location" type="button" class="px-3 py-1 text-xs text-[#DFB76C] hover:bg-[#D4AF37]/10 rounded-lg border border-[#D4AF37]/30 transition-colors">Use my location</button>
             </div>
           </div>
-          <div id="search-map" class="w-full h-56 rounded-lg"></div>
+          <div id="search-map" class="w-full h-56 rounded-xl overflow-hidden border border-white/5"></div>
         </div>
         <div id="homes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
           <% registeredHomes.forEach((home, index)=> { %>
             <div role="link" tabindex="0" title="View details"
-              class="home-card group bg-[#E4ECFF] text-base-content dark:bg-[#1A1A2E] border border-[#C7D2FE] dark:border-gray-700 rounded-2xl overflow-hidden hover:border-primary/40 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-primary/10 cursor-pointer flex flex-col h-full animate-slide-up"
+              class="home-card group bg-[#0E1420] text-base-content border border-[#D4AF37]/20 hover:border-[#D4AF37]/60 rounded-2xl overflow-hidden transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_15px_35px_rgba(212,175,55,0.18)] cursor-pointer flex flex-col h-full animate-slide-up"
               data-price="<%= Number(home.price) || 0 %>"
               data-rating="<%= Number(home.rating) || 0 %>"
               data-distance="<%= typeof home.distanceKm === 'number' ? home.distanceKm : 999999 %>"
@@ -62,11 +70,11 @@
                 photos = photos.map(p => (/^https?:\/\//i.test(p) ? p : (p.startsWith('/') ? p : '/' + p)));
                 const mainPhoto = photos.length > 0 ? photos[0] : '/uploads/default.jpg';
               %>
-                <div class="relative w-full aspect-[4/3] overflow-hidden">
+                <div class="relative w-full aspect-[4/3] overflow-hidden bg-[#0A0D14]">
                   <img src="<%= mainPhoto %>" alt="<%= home.houseName %>"
                     class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
                   <div
-                    class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-300">
                   </div>
 
                   <!-- Favourite Button Wrapper -->
@@ -75,54 +83,54 @@
                   </div>
                 </div>
 
-                <div class="p-5 flex flex-col flex-grow bg-[#E4ECFF] dark:bg-[#1A1A2E]">
-                  <div class="flex justify-between items-start mb-2">
+                <div class="p-5 flex flex-col flex-grow bg-[#0E1420]">
+                  <div class="flex justify-between items-start mb-2 gap-2">
                     <h3
-                      class="text-lg font-bold text-base-content leading-tight group-hover:text-primary transition-colors">
+                      class="text-lg font-serif font-bold text-white leading-tight group-hover:text-[#DFB76C] transition-colors">
                       <%= home.houseName %>
                     </h3>
-                    <div class="flex items-center bg-base-200 dark:bg-white/5 px-2 py-1 rounded-lg border border-base-200 dark:border-white/5">
-                      <i class="fas fa-star text-yellow-500 text-xs mr-1"></i>
-                      <span class="text-xs font-bold text-base-content">
+                    <div class="flex items-center bg-[#121926] px-2.5 py-1 rounded-lg border border-[#D4AF37]/25 shrink-0">
+                      <i class="fas fa-star text-[#DFB76C] text-xs mr-1"></i>
+                      <span class="text-xs font-bold text-white">
                         <%= (home.rating || 0).toFixed(1) %>
                       </span>
                     </div>
                   </div>
 
-                  <div class="flex items-center text-gray-600 dark:text-gray-400 mb-3 text-sm">
-                    <i class="fas fa-map-marker-alt mr-2 text-primary/70"></i>
+                  <div class="flex items-center text-gray-400 mb-3 text-sm">
+                    <i class="fas fa-map-marker-alt mr-2 text-[#DFB76C]/80"></i>
                     <span class="truncate">
                       <%= home.location %>
                     </span>
                   </div>
                   <% if (geoFilter && geoFilter.latitude && geoFilter.longitude && typeof home.distanceKm === 'number') { %>
                     <div class="mb-3">
-                      <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-primary/15 text-primary text-xs font-semibold">
+                      <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-[#D4AF37]/15 text-[#DFB76C] text-xs font-semibold border border-[#D4AF37]/25">
                         <i class="fas fa-location-arrow mr-1"></i>
                         <%= home.distanceKm.toFixed(1) %> km away
                       </span>
                     </div>
                   <% } %>
 
-                  <p class="text-gray-700 dark:text-gray-500 text-sm line-clamp-2 mb-4 flex-grow">
+                  <p class="text-gray-400 text-sm line-clamp-2 mb-4 flex-grow font-normal leading-relaxed">
                     <%= home.description %>
                   </p>
 
-                  <div class="border-t border-base-200 dark:border-white/5 pt-4 mt-auto flex justify-between items-center">
+                  <div class="border-t border-[#D4AF37]/15 pt-4 mt-auto flex justify-between items-center">
                     <div>
-                      <span class="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wider">Price</span>
-                      <div class="text-lg font-bold text-base-content">
-                        Rs <%= home.price %> <span class="text-sm text-gray-600 dark:text-gray-500 font-normal">/ month</span>
+                      <span class="text-[10px] text-gray-400 uppercase tracking-widest font-semibold">Reserve From</span>
+                      <div class="text-lg font-serif font-bold text-gold-gradient">
+                        Rs <%= home.price %> <span class="text-xs text-gray-400 font-sans font-normal">/ month</span>
                       </div>
                     </div>
 
                     <% if (isLoggedIn && user && String(user._id) !==String(home.owner)) { %>
                       <a href="/homes/<%= home._id %>"
-                        class="bg-base-200 hover:bg-primary hover:text-white text-gray-700 dark:text-gray-300 p-2 rounded-lg transition-all duration-300 border border-base-200 dark:border-white/10 group-hover:border-primary/50">
-                        <i class="fas fa-arrow-right"></i>
+                        class="bg-[#121926] hover:bg-gradient-to-r hover:from-[#DFB76C] hover:to-[#C59B3F] hover:text-[#080B11] text-[#DFB76C] p-2.5 rounded-xl transition-all duration-300 border border-[#D4AF37]/30 hover:border-transparent group-hover:shadow-[0_0_15px_rgba(212,175,55,0.3)]">
+                        <i class="fas fa-arrow-right text-sm"></i>
                       </a>
                       <% } else { %>
-                        <div class="text-xs text-gray-500 italic">Login to book</div>
+                        <div class="text-xs text-[#DFB76C]/80 font-medium">View stay →</div>
                         <% } %>
                   </div>
                 </div>

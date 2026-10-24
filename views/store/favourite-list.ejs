@@ -5,31 +5,32 @@
     class="bg-base-100 text-base-content min-h-screen flex flex-col font-sans selection:bg-primary selection:text-white">
     <%- include('../partials/nav') %>
 
-      <main class="container mx-auto px-4 py-16 max-w-7xl animate-fade-in">
+      <main class="container mx-auto px-4 py-14 max-w-7xl animate-fade-in flex-grow">
         <div class="text-center mb-12">
-          <h1 class="text-4xl md:text-5xl font-sans font-bold text-white mb-2 tracking-tight">Your Favourites</h1>
-          <p class="text-gray-400">Places you've saved for later</p>
+          <span class="text-gold-gradient font-serif tracking-[0.24em] text-xs uppercase font-bold block mb-2">Saved Collection</span>
+          <h1 class="text-3xl md:text-5xl font-serif font-bold text-white mb-2 tracking-wide">Your Favourites</h1>
+          <div class="h-0.5 w-20 bg-gradient-to-r from-transparent via-[#DFB76C] to-transparent mx-auto rounded-full mt-3"></div>
+          <p class="text-gray-400 text-sm mt-3">Handpicked luxury residences saved for your next escape</p>
         </div>
 
         <% if (favouriteHomes.length===0) { %>
           <div
-            class="flex flex-col items-center justify-center py-20 bg-neutral-900/30 border border-white/5 rounded-3xl">
-            <div class="w-20 h-20 bg-white/5 rounded-full flex items-center justify-center mb-6 text-red-500">
-              <i class="far fa-heart text-4xl"></i>
+            class="flex flex-col items-center justify-center py-20 bg-[#0E1420]/80 border border-[#D4AF37]/20 rounded-3xl max-w-lg mx-auto p-8 shadow-2xl">
+            <div class="w-20 h-20 bg-[#D4AF37]/10 rounded-full flex items-center justify-center mb-6 text-[#DFB76C] border border-[#D4AF37]/30">
+              <i class="far fa-heart text-3xl"></i>
             </div>
-            <h3 class="text-2xl font-semibold text-white mb-2">No favourites yet</h3>
-            <p class="text-gray-400 mb-8">Start exploring and save homes you love.</p>
+            <h3 class="text-2xl font-serif font-semibold text-white mb-2">No favourites yet</h3>
+            <p class="text-gray-400 text-sm mb-8 text-center leading-relaxed">Explore our curated collection and save sanctuaries that inspire you.</p>
             <a href="/"
-              class="px-6 py-3 rounded-xl bg-gradient-to-r from-primary to-secondary text-white font-bold transition-all hover:shadow-lg shadow-primary/25">
-              Explore Homes
+              class="px-8 py-3 rounded-xl bg-gradient-to-r from-[#DFB76C] via-[#F6E5A8] to-[#C59B3F] text-[#080B11] font-bold transition-all hover:brightness-110 shadow-lg shadow-[#D4AF37]/25 hover:scale-105 active:scale-95">
+              Explore Stays
             </a>
           </div>
           <% } else { %>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
               <% favouriteHomes.forEach((home, index)=> { %>
                 <div
-                  class="group bg-neutral-900/50 dark:bg-[#1A1A2E] backdrop-blur-sm border border-white/5 rounded-2xl overflow-hidden hover:border-primary/30 transition-all duration-300 hover:shadow-2xl hover:shadow-primary/5 cursor-pointer flex flex-col h-full animate-slide-up"
-                  style="animation-delay: <%= index * 100 %>ms;"
+                  class="group bg-[#0E1420] border border-[#D4AF37]/20 hover:border-[#D4AF37]/60 rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-[0_15px_35px_rgba(212,175,55,0.18)] cursor-pointer flex flex-col h-full animate-slide-up"
                   onclick="if (!event.target.closest('form') && !event.target.closest('button')) { window.location.href='/homes/<%= home._id %>'; }">
                   <% 
                     // Safely get photos array
@@ -46,25 +47,25 @@
                     photos = photos.map(p => (/^https?:\/\//i.test(p) ? p : (p.startsWith('/') ? p : '/' + p)));
                     const mainPhoto = photos.length > 0 ? photos[0] : '/uploads/default.jpg';
                   %>
-                    <div class="relative w-full aspect-[4/3] overflow-hidden">
+                    <div class="relative w-full aspect-[4/3] overflow-hidden bg-[#0A0D14]">
                       <img src="<%= mainPhoto %>" alt="<%= home.houseName %>"
                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
-                      <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                      <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-70 group-hover:opacity-85 transition-opacity duration-300"></div>
 
                       <div class="absolute top-3 right-3 z-10" onclick="event.stopPropagation()">
                         <%- include('../partials/favourite', { home: home }) %>
                       </div>
 
                       <div class="absolute bottom-3 left-3 right-3">
-                        <h3 class="text-white font-bold leading-tight truncate mb-1">
+                        <h3 class="text-white font-serif font-bold leading-tight truncate mb-1">
                           <%= home.houseName %>
                         </h3>
                         <div class="flex justify-between items-end">
-                          <p class="text-gray-300 text-xs"><i class="fas fa-map-marker-alt mr-1"></i>
+                          <p class="text-gray-300 text-xs"><i class="fas fa-map-marker-alt text-[#DFB76C] mr-1"></i>
                             <%= displayLocation %>
                           </p>
                           <div
-                            class="flex items-center text-yellow-500 text-xs font-bold bg-black/30 px-2 py-1 rounded-lg backdrop-blur-md">
+                            class="flex items-center text-[#DFB76C] text-xs font-bold bg-[#121926]/80 px-2 py-1 rounded-lg border border-[#D4AF37]/30 backdrop-blur-md">
                             <i class="fas fa-star mr-1"></i>
                             <%= (home.rating || 0).toFixed(1) %>
                           </div>
@@ -72,17 +73,17 @@
                       </div>
                     </div>
 
-                    <div class="p-4 flex flex-col flex-grow">
+                    <div class="p-4 flex flex-col flex-grow bg-[#0E1420]">
                       <div class="grid grid-cols-2 gap-2 text-xs text-gray-400 mb-4">
-                        <div class="flex items-center gap-2 bg-white/5 p-2 rounded-lg">
-                          <i class="fas fa-rupee-sign text-primary"></i>
-                          <span class="text-white font-medium">
-                            <%= home.price %>
-                          </span>/mo
+                        <div class="flex items-center gap-2 bg-[#121926] p-2.5 rounded-xl border border-white/5">
+                          <span class="text-gold-gradient font-serif font-bold text-sm">
+                            Rs <%= home.price %>
+                          </span>
+                          <span class="text-[10px] text-gray-500">/mo</span>
                         </div>
-                        <div class="flex items-center gap-2 bg-white/5 p-2 rounded-lg truncate">
-                          <i class="fas fa-couch text-secondary"></i>
-                          <span class="truncate">
+                        <div class="flex items-center gap-2 bg-[#121926] p-2.5 rounded-xl border border-white/5 truncate">
+                          <i class="fas fa-couch text-[#DFB76C]"></i>
+                          <span class="truncate text-gray-300">
                             <%= typeof home.furnished==='string' ? home.furnished : (home.furnished ? 'Furnished'
                               : 'Unfurnished' ) %>
                           </span>
@@ -91,8 +92,8 @@
 
                       <form action="/favourites/delete/<%= home._id %>" method="POST" class="mt-auto">
                         <button type="submit"
-                          class="w-full py-2 rounded-lg border border-red-500/30 text-red-400 hover:bg-red-500/10 transition-colors text-sm font-medium">
-                          Remove Favourite
+                          class="w-full py-2.5 rounded-xl border border-red-500/25 text-red-400 hover:bg-red-500/10 transition-colors text-xs font-semibold">
+                          <i class="fas fa-trash-alt mr-1.5"></i> Remove Favourite
                         </button>
                       </form>
                     </div>

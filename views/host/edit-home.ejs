@@ -6,16 +6,18 @@
     class="bg-base-100 text-base-content min-h-screen flex flex-col font-sans selection:bg-primary selection:text-white">
     <%- include('../partials/nav') %>
 
-      <main class="container mx-auto px-4 py-20 max-w-4xl animate-fade-in">
+      <main class="container mx-auto px-4 py-16 max-w-4xl animate-fade-in flex-grow">
         <div class="text-center mb-10">
-          <h1 class="text-4xl md:text-5xl font-sans font-bold text-white mb-2 tracking-tight">
-            <%= editing ? "Edit Your Listing" : "List Your Home" %>
+          <span class="text-gold-gradient font-serif tracking-[0.24em] text-xs uppercase font-bold block mb-2">Host Concierge</span>
+          <h1 class="text-3xl md:text-5xl font-serif font-bold text-white mb-2 tracking-wide">
+            <%= editing ? "Edit Your Residence" : "List Your Sanctuary" %>
           </h1>
-          <p class="text-gray-400">Share your property with millions of travelers.</p>
+          <div class="h-0.5 w-20 bg-gradient-to-r from-transparent via-[#DFB76C] to-transparent mx-auto rounded-full mt-3"></div>
+          <p class="text-gray-400 text-sm mt-3">Present your distinctive property to discerning travelers worldwide.</p>
         </div>
 
         <div
-          class="bg-neutral-900/50 backdrop-blur-xl border border-white/5 rounded-3xl p-8 md:p-10 shadow-2xl animate-slide-up">
+          class="bg-[#0E1420]/90 backdrop-blur-2xl border border-[#D4AF37]/25 rounded-3xl p-8 md:p-10 shadow-2xl animate-slide-up">
           <form action="/host/<%= editing ? 'edit-home' : 'add-home' %>" method="POST" enctype="multipart/form-data"
             class="space-y-8">
             <input type="hidden" name="id" value="<%= editing ? home._id : ''%>" />
@@ -378,7 +380,7 @@
               <a href="/host/host-home-list"
                 class="flex-1 py-3 px-6 rounded-xl border border-white/10 text-gray-300 hover:bg-white/5 hover:text-white text-center font-semibold transition-all">Cancel</a>
               <button type="submit"
-                class="flex-1 bg-gradient-to-r from-primary to-secondary hover:from-primary/90 hover:to-secondary/90 text-white py-3 px-6 rounded-xl font-bold shadow-lg shadow-primary/25 transition-all hover:scale-[1.02] active:scale-[0.98]">
+                class="flex-1 bg-gradient-to-r from-[#DFB76C] via-[#F6E5A8] to-[#C59B3F] hover:brightness-110 text-[#080B11] py-3 px-6 rounded-xl font-bold shadow-lg shadow-[#D4AF37]/25 transition-all hover:scale-[1.02] active:scale-[0.98]">
                 <%= editing ? 'Update Home' : 'Publish Listing' %>
               </button>
             </div>
@@ -710,6 +712,8 @@
           }
         })();
       </script>
+      </main>
+      <%- include('../partials/footer') %>
   </body>
 
   </html>

@@ -7,37 +7,37 @@
       <main class="container mx-auto px-4 py-16 max-w-7xl animate-fade-in">
         <div class="flex flex-col md:flex-row justify-between items-center mb-12">
           <div class="text-center md:text-left mb-6 md:mb-0">
-            <h1 class="text-4xl md:text-5xl font-sans font-bold text-white mb-2 tracking-tight">My Listings</h1>
-            <p class="text-gray-400">Manage and update your properties</p>
+            <span class="text-gold-gradient font-serif tracking-[0.24em] text-xs uppercase font-bold block mb-2">Host Concierge</span>
+            <h1 class="text-3xl md:text-5xl font-serif font-bold text-white mb-2 tracking-wide">My Listings</h1>
+            <p class="text-gray-400 text-sm">Manage and curate your luxury residences</p>
           </div>
           <div>
             <a href="/host/add-home"
-              class="inline-flex items-center gap-2 bg-gradient-to-r from-primary to-secondary hover:from-primary/90 hover:to-secondary/90 text-white px-6 py-3 rounded-xl font-bold shadow-lg shadow-primary/25 transition-all hover:scale-105 active:scale-95">
-              <i class="fas fa-plus"></i> List New Home
+              class="inline-flex items-center gap-2 bg-gradient-to-r from-[#DFB76C] via-[#F6E5A8] to-[#C59B3F] hover:brightness-110 text-[#080B11] px-6 py-3 rounded-xl font-bold shadow-lg shadow-[#D4AF37]/25 transition-all hover:scale-105 active:scale-95">
+              <i class="fas fa-plus"></i> List New Residence
             </a>
           </div>
         </div>
 
         <% if (registeredHomes.length===0) { %>
           <div
-            class="flex flex-col items-center justify-center py-20 bg-neutral-900/30 border border-white/5 rounded-3xl">
-            <div class="w-24 h-24 bg-white/5 rounded-full flex items-center justify-center mb-6">
-              <i class="fas fa-home text-4xl text-gray-600"></i>
+            class="flex flex-col items-center justify-center py-20 bg-[#0E1420]/80 border border-[#D4AF37]/20 rounded-3xl max-w-lg mx-auto p-8 shadow-2xl">
+            <div class="w-24 h-24 bg-[#D4AF37]/10 rounded-full flex items-center justify-center mb-6 border border-[#D4AF37]/30 text-[#DFB76C]">
+              <i class="fas fa-gem text-4xl"></i>
             </div>
-            <h3 class="text-2xl font-semibold text-white mb-2">No properties listed yet</h3>
-            <p class="text-gray-400 mb-8 max-w-md text-center">Start your hosting journey by adding your first property.
+            <h3 class="text-2xl font-serif font-semibold text-white mb-2">No properties listed yet</h3>
+            <p class="text-gray-400 text-sm mb-8 max-w-md text-center leading-relaxed">Begin your hosting legacy by listing your first distinctive property with HostKindle.
             </p>
             <a href="/host/add-home"
-              class="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-medium transition-colors border border-white/5">
-              create your first listing
+              class="px-8 py-3 rounded-xl bg-gradient-to-r from-[#DFB76C] via-[#F6E5A8] to-[#C59B3F] text-[#080B11] font-bold transition-all hover:brightness-110 shadow-lg shadow-[#D4AF37]/25">
+              Create Your First Listing
             </a>
           </div>
           <% } else { %>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
               <% registeredHomes.forEach((home, index)=> { %>
                 <div
-                  class="group bg-neutral-900/50 backdrop-blur-sm border border-white/5 rounded-2xl overflow-hidden hover:border-primary/30 transition-all duration-300 hover:shadow-2xl hover:shadow-primary/5 cursor-pointer flex flex-col h-full animate-slide-up"
-                  style="animation-delay: <%= index * 100 %>ms;"
+                  class="group bg-[#0E1420] border border-[#D4AF37]/20 hover:border-[#D4AF37]/60 rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-[0_15px_35px_rgba(212,175,55,0.18)] cursor-pointer flex flex-col h-full animate-slide-up"
                   onclick="window.location.href='/homes/<%= home._id %>'">
                   <% let photos=[]; if (home.photos && Array.isArray(home.photos) && home.photos.length> 0) {
                     photos = home.photos.filter(p => p && typeof p === 'string' && p.trim() !== '');
@@ -50,37 +50,37 @@
                     photos = photos.map(p => (/^https?:\/\//i.test(p) ? p : (p.startsWith('/') ? p : '/' + p)));
                     const mainPhoto = photos.length > 0 ? photos[0] : '/uploads/default.jpg';
                     %>
-                    <div class="relative w-full aspect-[4/3] overflow-hidden">
+                    <div class="relative w-full aspect-[4/3] overflow-hidden bg-[#0A0D14]">
                       <img src="<%= mainPhoto %>" alt="<%= home.houseName %>"
                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
-                      <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                      <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-70 group-hover:opacity-85 transition-opacity duration-300"></div>
 
                       <div class="absolute top-3 right-3 flex gap-2">
                         <a href="/host/edit-home/<%= home._id %>?editing=true"
-                          class="bg-white/10 hover:bg-white/20 backdrop-blur p-2 rounded-lg text-white transition-colors"
+                          class="bg-[#121926]/90 hover:bg-[#D4AF37] hover:text-[#080B11] border border-[#D4AF37]/30 backdrop-blur p-2.5 rounded-xl text-[#DFB76C] transition-all shadow-md"
                           onclick="event.stopPropagation()" title="Edit">
-                          <i class="fas fa-edit"></i>
+                          <i class="fas fa-edit text-xs"></i>
                         </a>
                         <form action="/host/delete-home/<%= home._id %>" method="POST" onclick="event.stopPropagation()"
                           onsubmit="return confirm('Delete this home permanently?');">
                           <button type="submit"
-                            class="bg-red-500/20 hover:bg-red-500/40 backdrop-blur p-2 rounded-lg text-red-500 transition-colors"
+                            class="bg-[#121926]/90 hover:bg-red-500 hover:text-white border border-red-500/30 backdrop-blur p-2.5 rounded-xl text-red-400 transition-all shadow-md"
                             title="Delete">
-                            <i class="fas fa-trash-alt"></i>
+                            <i class="fas fa-trash-alt text-xs"></i>
                           </button>
                         </form>
                       </div>
 
                       <div class="absolute bottom-3 left-3 right-3">
-                        <h3 class="text-white font-bold leading-tight truncate mb-1">
+                        <h3 class="text-white font-serif font-bold leading-tight truncate mb-1">
                           <%= home.houseName %>
                         </h3>
                         <div class="flex justify-between items-end">
-                          <p class="text-gray-300 text-xs"><i class="fas fa-map-marker-alt mr-1"></i>
+                          <p class="text-gray-300 text-xs"><i class="fas fa-map-marker-alt text-[#DFB76C] mr-1"></i>
                             <%= displayLocation %>
                           </p>
                           <div
-                            class="flex items-center text-yellow-500 text-xs font-bold bg-black/30 px-2 py-1 rounded-lg backdrop-blur-md">
+                            class="flex items-center text-[#DFB76C] text-xs font-bold bg-[#121926]/80 px-2 py-1 rounded-lg border border-[#D4AF37]/30 backdrop-blur-md">
                             <i class="fas fa-star mr-1"></i>
                             <%= (home.rating || 0).toFixed(1) %>
                           </div>
@@ -88,25 +88,24 @@
                       </div>
                     </div>
 
-                    <div class="p-4 flex flex-col flex-grow">
+                    <div class="p-4 flex flex-col flex-grow bg-[#0E1420]">
                       <div class="grid grid-cols-2 gap-2 text-xs text-gray-400 mb-4">
-                        <div class="flex items-center gap-2 bg-white/5 p-2 rounded-lg">
-                          <i class="fas fa-rupee-sign text-primary"></i>
-                          <span class="text-white font-medium">
-                            <%= home.price %>
-                          </span>/mo
+                        <div class="flex items-center gap-2 bg-[#121926] p-2.5 rounded-xl border border-white/5">
+                          <span class="text-gold-gradient font-serif font-bold text-sm">
+                            Rs <%= home.price %>
+                          </span>
+                          <span class="text-[10px] text-gray-500">/mo</span>
                         </div>
-                        <div class="flex items-center gap-2 bg-white/5 p-2 rounded-lg truncate">
-                          <i class="fas fa-couch text-secondary"></i>
-                          <span class="truncate">
-                            <%= typeof home.furnished==='string' ? home.furnished : (home.furnished ? 'Furnished'
-                              : 'Unfurnished' ) %>
+                        <div class="flex items-center gap-2 bg-[#121926] p-2.5 rounded-xl border border-white/5 truncate">
+                          <i class="fas fa-bed text-[#DFB76C]"></i>
+                          <span class="truncate text-gray-300">
+                            <%= home.bedrooms || 1 %> Bed • <%= home.bathrooms || 1 %> Bath
                           </span>
                         </div>
                       </div>
 
                       <a href="/homes/<%= home._id %>"
-                        class="mt-auto w-full block text-center py-2 rounded-lg border border-white/10 text-gray-300 hover:bg-white/5 hover:text-white transition-colors text-sm font-medium">
+                        class="mt-auto w-full block text-center py-2.5 rounded-xl bg-[#121926] hover:bg-gradient-to-r hover:from-[#DFB76C] hover:to-[#C59B3F] hover:text-[#080B11] text-[#DFB76C] transition-all duration-300 border border-[#D4AF37]/30 text-xs font-semibold">
                         View Details
                       </a>
                     </div>
@@ -115,6 +114,7 @@
             </div>
             <% } %>
       </main>
+      <%- include('../partials/footer') %>
   </body>
 
   </html>

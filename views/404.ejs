@@ -1,15 +1,24 @@
 <%- include('partials/head') %>
   </head>
-  <body class="bg-base-100 text-base-content min-h-screen">
+  <body class="bg-base-100 text-base-content min-h-screen flex flex-col font-sans">
     <%- include('partials/nav') %>
-    <main class="container mx-auto mt-20 text-center">
-      <h2 class="text-6xl font-bold text-violet-400 mb-4">404</h2>
-      <p class="text-2xl text-gray-300 mb-8">Oops! Page Not Found</p>
+    <main class="container mx-auto px-4 my-auto py-24 text-center max-w-lg">
+      <div class="mb-6 animate-float">
+        <img src="/images/logo-full.png" alt="HostKindle" class="h-28 md:h-32 w-auto mx-auto object-contain filter drop-shadow-[0_10px_30px_rgba(212,175,55,0.3)]">
+      </div>
+      <h1 class="text-7xl font-serif font-black text-gold-gradient mb-2">404</h1>
+      <h2 class="text-2xl font-serif text-white mb-3">Sanctuary Not Found</h2>
+      <p class="text-gray-400 text-sm mb-8 leading-relaxed">
+        The destination you are searching for does not exist or has been relocated to an exclusive private collection.
+      </p>
       <a
         href="/"
-        class="bg-gradient-to-r from-violet-500 to-purple-600 hover:from-violet-600 hover:to-purple-700 text-white py-3 px-8 rounded-lg transition-all duration-300 shadow-violet-500/25 font-semibold"
-        >Go Back Home</a
+        class="inline-flex items-center gap-2 bg-gradient-to-r from-[#DFB76C] via-[#F6E5A8] to-[#C59B3F] hover:brightness-110 text-[#080B11] py-3 px-8 rounded-xl font-bold shadow-lg shadow-[#D4AF37]/25 transition-all hover:scale-105 active:scale-95"
       >
+        <i class="fas fa-arrow-left text-sm"></i>
+        <span>Return to Stays</span>
+      </a>
     </main>
+    <%- include('partials/footer') %>
   </body>
 </html>

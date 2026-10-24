@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Calistoga&family=Outfit:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap');
 
 @theme {
   --color-primary: hsl(var(--primary));
@@ -10,8 +10,9 @@
   --color-base-200: hsl(var(--base-200));
   --color-base-content: hsl(var(--base-content));
   
-  --font-sans: "Outfit", sans-serif;
-  --font-display: "Calistoga", serif;
+  --font-sans: "Plus Jakarta Sans", "Outfit", sans-serif;
+  --font-serif: "Cinzel", "Playfair Display", serif;
+  --font-display: "Cinzel", "Playfair Display", serif;
   
   --animate-fade-in: fadeIn 0.5s ease-out forwards;
   --animate-slide-up: slideUp 0.5s ease-out forwards;
@@ -36,63 +37,85 @@
   }
 }
 
-/* Default = DARK theme palette (JS toggles light via data-theme="light") */
+/* HostKindle Premium Luxury Palette */
 :root {
-  --primary: 260 100% 65%; /* Vibrant Purple */
-  --secondary: 320 100% 70%; /* Soft Pink */
-  --accent: 180 100% 40%; /* Teal */
-  --neutral: 220 12% 12%; /* Dark Grey */
-  --base-100: 220 14% 6%; /* Dark background (body) */
-  --base-200: 220 14% 10%; /* Slightly lighter panel */
-  --base-content: 220 20% 98%; /* Light text */
+  --primary: 43 74% 49%; /* #D4AF37 Radiant Classic Gold */
+  --secondary: 39 65% 65%; /* #DFB76C Champagne Gold */
+  --accent: 46 88% 70%; /* #F6E5A8 Bright Gold Highlight */
+  --neutral: 220 38% 8%; /* #0B101A Obsidian Slate */
+  --base-100: 222 36% 5%; /* #070A0F Deepest Obsidian Night */
+  --base-200: 220 30% 10%; /* #111723 Elevated Surface */
+  --base-content: 43 30% 96%; /* #FAF8F3 Warm Luminous Ivory */
 }
 
-/* Light theme overrides (applied when root has data-theme="light") */
+/* Light theme overrides with refined luxury champagne / warm ivory feel */
 :root[data-theme="light"] {
-  --primary: 260 100% 65%; /* Vibrant Purple */
-  --secondary: 320 100% 70%; /* Soft Pink */
-  --accent: 180 100% 40%; /* Teal */
-  --neutral: 220 15% 20%; /* Light neutral */
-  --base-100: 220 20% 98%; /* Lightest Grey/White */
-  --base-200: 220 20% 94%; /* Light Grey */
-  --base-content: 220 20% 10%; /* Dark text */
+  --primary: 43 74% 42%;
+  --secondary: 39 60% 48%;
+  --accent: 41 75% 35%;
+  --neutral: 40 25% 94%;
+  --base-100: 40 30% 98%;
+  --base-200: 40 25% 92%;
+  --base-content: 220 30% 12%;
 }
 
-/* Map a few commonly used utility classes to the semantic variables so templates using legacy classes keep working */
+/* Map a few commonly used utility classes to the semantic variables */
 :root[data-theme="light"] .text-white { color: hsl(var(--base-content)) !important; }
-:root[data-theme="light"] .bg-white\/5 { background-color: rgba(255,255,255,0.05) !important; }
-:root[data-theme="light"] .bg-white\/10 { background-color: rgba(255,255,255,0.10) !important; }
+:root[data-theme="light"] .bg-white\/5 { background-color: rgba(0,0,0,0.04) !important; }
+:root[data-theme="light"] .bg-white\/10 { background-color: rgba(0,0,0,0.08) !important; }
 :root[data-theme="light"] .bg-black\/40 { background-color: rgba(0,0,0,0.12) !important; }
-:root[data-theme="light"] .border-white\/10 { border-color: rgba(255,255,255,0.10) !important; }
+:root[data-theme="light"] .border-white\/10 { border-color: rgba(212,175,55,0.2) !important; }
 :root[data-theme="light"] .placeholder-gray-500 { color: rgba(107,114,128,1) !important; }
 
-/* Make selection readable in both themes */
-::selection { background-color: hsl(var(--primary)); color: white; }
+/* Selection */
+::selection { background-color: #D4AF37; color: #070A0F; }
 
-/* Glassmorphism Utilities */
+/* Luxury Glassmorphism Utilities */
 .glass {
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.5);
+  background: rgba(17, 23, 35, 0.7);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(212, 175, 55, 0.18);
 }
 
 .glass-dark {
-  background: rgba(30, 30, 40, 0.7);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(11, 16, 26, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(212, 175, 55, 0.15);
+}
+
+/* Luxury Gold Utilities */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #FFF2B2 0%, #DFB76C 40%, #B88E3E 80%, #F5E5A3 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.bg-gold-gradient {
+  background: linear-gradient(135deg, #F3E5AB 0%, #DFB76C 40%, #B88E3E 100%);
+  color: #070A0F;
+}
+
+.border-gold-subtle {
+  border-color: rgba(212, 175, 55, 0.2);
+}
+
+.shadow-gold-glow {
+  box-shadow: 0 10px 30px -5px rgba(212, 175, 55, 0.25);
 }
 
 body {
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Outfit', sans-serif;
   background-color: hsl(var(--base-100));
   color: hsl(var(--base-content));
   overflow-x: hidden;
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'Calistoga', serif;
+  font-family: 'Cinzel', serif;
+  letter-spacing: 0.02em;
 }
 
 /* Animation utility classes */

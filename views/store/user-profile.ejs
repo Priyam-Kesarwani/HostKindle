@@ -6,45 +6,46 @@
 
       <main class="container mx-auto px-4 py-10 max-w-7xl flex-grow">
         <% const isOwnProfile = isLoggedIn && user && String(user._id) === String(profileUser._id); %>
-        <section class="bg-base-200/60 border border-base-300 rounded-3xl p-6 md:p-8 mb-8">
+        <section class="bg-[#0E1420] border border-[#D4AF37]/25 rounded-3xl p-6 md:p-8 mb-8 shadow-2xl">
           <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
             <div class="flex items-start gap-4">
-              <div class="w-16 h-16 rounded-full bg-primary/15 text-primary flex items-center justify-center font-bold text-2xl">
+              <div class="w-16 h-16 rounded-2xl bg-[#0A0D14] border border-[#D4AF37]/40 shadow-[0_0_20px_rgba(212,175,55,0.25)] text-[#DFB76C] flex items-center justify-center font-serif font-bold text-2xl">
                 <%= profileUser.firstName ? profileUser.firstName.charAt(0).toUpperCase() : 'U' %>
               </div>
               <div>
-                <h1 class="text-2xl md:text-3xl font-bold">
+                <span class="text-gold-gradient font-serif tracking-[0.2em] text-[10px] uppercase font-bold block mb-1">HostKindle Member</span>
+                <h1 class="text-2xl md:text-3xl font-serif font-bold text-white">
                   <%= profileUser.firstName %> <%= profileUser.lastName || '' %>
                 </h1>
-                <p class="text-sm text-gray-400 mt-1">
-                  <span class="capitalize"><%= profileUser.userType || 'guest' %></span> account
+                <p class="text-xs text-gray-400 mt-1 capitalize font-medium">
+                  <%= profileUser.userType || 'guest' %> account
                 </p>
-                <p class="text-sm md:text-base text-gray-300 mt-2">
-                  <i class="fas fa-envelope mr-2 text-primary"></i><%= profileUser.email %>
+                <p class="text-xs md:text-sm text-gray-300 mt-2">
+                  <i class="fas fa-envelope mr-2 text-[#DFB76C]"></i><%= profileUser.email %>
                 </p>
               </div>
             </div>
-            <a href="/homes" class="btn btn-outline btn-sm">Back to homes</a>
+            <a href="/homes" class="px-5 py-2.5 rounded-xl border border-[#D4AF37]/30 text-[#DFB76C] hover:bg-[#D4AF37]/10 text-xs font-semibold transition-all">Back to Stays</a>
           </div>
         </section>
 
         <section class="mb-10">
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <div class="rounded-2xl border border-base-300 bg-base-200/60 p-4">
-              <p class="text-xs uppercase tracking-wider text-gray-500">Total Bookings</p>
-              <p class="text-2xl font-bold"><%= bookings.length %></p>
+            <div class="rounded-2xl border border-[#D4AF37]/20 bg-[#0E1420] p-5 shadow-xl">
+              <p class="text-[10px] uppercase tracking-widest text-gray-400 font-semibold mb-1">Total Reservations</p>
+              <p class="text-2xl font-serif font-bold text-white"><%= bookings.length %></p>
             </div>
-            <div class="rounded-2xl border border-base-300 bg-base-200/60 p-4">
-              <p class="text-xs uppercase tracking-wider text-gray-500">Active</p>
-              <p class="text-2xl font-bold"><%= activeBookings.length %></p>
+            <div class="rounded-2xl border border-[#D4AF37]/20 bg-[#0E1420] p-5 shadow-xl">
+              <p class="text-[10px] uppercase tracking-widest text-[#DFB76C] font-semibold mb-1">Active</p>
+              <p class="text-2xl font-serif font-bold text-white"><%= activeBookings.length %></p>
             </div>
-            <div class="rounded-2xl border border-base-300 bg-base-200/60 p-4">
-              <p class="text-xs uppercase tracking-wider text-gray-500">Favourites</p>
-              <p class="text-2xl font-bold"><%= favouriteHomes.length %></p>
+            <div class="rounded-2xl border border-[#D4AF37]/20 bg-[#0E1420] p-5 shadow-xl">
+              <p class="text-[10px] uppercase tracking-widest text-gray-400 font-semibold mb-1">Saved Homes</p>
+              <p class="text-2xl font-serif font-bold text-white"><%= favouriteHomes.length %></p>
             </div>
-            <div class="rounded-2xl border border-base-300 bg-base-200/60 p-4">
-              <p class="text-xs uppercase tracking-wider text-gray-500">Total Spent</p>
-              <p class="text-2xl font-bold">Rs <%= totalSpent %></p>
+            <div class="rounded-2xl border border-[#D4AF37]/20 bg-[#0E1420] p-5 shadow-xl">
+              <p class="text-[10px] uppercase tracking-widest text-[#DFB76C] font-semibold mb-1">Total Spent</p>
+              <p class="text-2xl font-serif font-bold text-gold-gradient">Rs <%= totalSpent %></p>
             </div>
           </div>
         </section>
@@ -168,8 +169,7 @@
                 <% photos = photos.map((p) => (/^https?:\/\//i.test(p) ? p : (p.startsWith('/') ? p : '/' + p))); %>
                 <% const mainPhoto = photos.length > 0 ? photos[0] : '/uploads/default.jpg'; %>
                 <div
-                  class="group bg-neutral-900/50 dark:bg-[#1A1A2E] backdrop-blur-sm border border-white/5 rounded-2xl overflow-hidden hover:border-primary/30 transition-all duration-300 hover:shadow-2xl hover:shadow-primary/5 cursor-pointer flex flex-col h-full animate-slide-up"
-                  style="animation-delay: <%= index * 80 %>ms;"
+                  class="group bg-[#0E1420] border border-[#D4AF37]/20 hover:border-[#D4AF37]/60 rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-[0_15px_35px_rgba(212,175,55,0.18)] cursor-pointer flex flex-col h-full animate-slide-up"
                   onclick="if (!event.target.closest('form') && !event.target.closest('button')) { window.location.href='/homes/<%= home._id %>'; }"
                 >
                   <div class="relative w-full aspect-[4/3] overflow-hidden">
