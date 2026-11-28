@@ -93,8 +93,16 @@ app.use("/host", hostRouter);
 
 let dbConnectionPromise = null;
 const connectDB = () => {
+  if (mongoose.connection.readyState === 1) {
+    return Promise.resolve();
+  }
   if (!dbConnectionPromise) {
-    dbConnectionPromise = mongoose.connect(DB_PATH);
+    dbConnectionPromise = mongoose.connect(DB_PATH, {
+      serverSelectionTimeoutMS: 5000,
+    }).catch((err) => {
+      dbConnectionPromise = null;
+      throw err;
+    });
   }
   return dbConnectionPromise;
 };
