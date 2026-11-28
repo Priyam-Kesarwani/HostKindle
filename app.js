@@ -1,5 +1,6 @@
 // Core Module
 const path = require('path');
+const os = require('os');
 
 require('dotenv').config();
 
@@ -39,7 +40,7 @@ const randomString = (length) => {
 
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
-    cb(null, "uploads/");
+    cb(null, process.env.VERCEL ? os.tmpdir() : "uploads/");
   },
   filename: (req, file, cb) => {
     cb(null, randomString(10) + '-' + file.originalname);
@@ -90,16 +91,38 @@ app.use("/host", (req, res, next) => {
 });
 app.use("/host", hostRouter);
 
+let dbConnectionPromise = null;
+const connectDB = () => {
+  if (!dbConnectionPromise) {
+    dbConnectionPromise = mongoose.connect(DB_PATH);
+  }
+  return dbConnectionPromise;
+};
+
+app.use(async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (err) {
+    console.log('Error while connecting to Mongo: ', err);
+    res.status(500).send('Database connection error');
+  }
+});
+
 app.use(errorsController.pageNotFound);
 
 const PORT = process.env.PORT || 3000;
 
-mongoose.connect(DB_PATH).then(() => {
-  console.log('Connected to Mongo');
-  app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Server running on address http://localhost:${PORT}`);
+if (!process.env.VERCEL) {
+  connectDB().then(() => {
+    console.log('Connected to Mongo');
+    app.listen(PORT, '0.0.0.0', () => {
+      console.log(`Server running on address http://localhost:${PORT}`);
+    });
+  }).catch(err => {
+    console.log('Error while connecting to Mongo: ', err);
   });
-}).catch(err => {
-  console.log('Error while connecting to Mongo: ', err);
-});
+}
+
+module.exports = app;
 
