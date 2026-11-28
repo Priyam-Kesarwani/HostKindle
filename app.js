@@ -79,18 +79,6 @@ app.use((req, res, next) => {
   next();
 })
 
-app.use(authRouter)
-
-app.use(storeRouter);
-app.use("/host", (req, res, next) => {
-  if (req.isLoggedIn) {
-    next();
-  } else {
-    res.redirect("/login");
-  }
-});
-app.use("/host", hostRouter);
-
 let dbConnectionPromise = null;
 const connectDB = () => {
   if (mongoose.connection.readyState === 1) {
@@ -116,6 +104,18 @@ app.use(async (req, res, next) => {
     res.status(500).send('Database connection error');
   }
 });
+
+app.use(authRouter)
+
+app.use(storeRouter);
+app.use("/host", (req, res, next) => {
+  if (req.isLoggedIn) {
+    next();
+  } else {
+    res.redirect("/login");
+  }
+});
+app.use("/host", hostRouter);
 
 app.use(errorsController.pageNotFound);
 
