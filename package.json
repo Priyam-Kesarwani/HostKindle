@@ -4,7 +4,7 @@
   "main": "app.js",
   "scripts": {
     "tailwind": "tailwindcss -i ./views/input.css -o ./public/output.css --watch",
-    "build": "npx @tailwindcss/cli -i ./views/input.css -o ./public/output.css --minify",
+    "build": "node ./node_modules/@tailwindcss/cli/dist/index.mjs -i ./views/input.css -o ./public/output.css --minify",
     "vercel-build": "npm run build",
     "server": "nodemon app.js",
     "start": "concurrently \"npm run server\" \"npm run tailwind\""
